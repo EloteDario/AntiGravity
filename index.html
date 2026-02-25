@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fractal Arborist | 3D Tree Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Outfit:wght@300;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="ui-container">
+      <header>
+        <h1>Fractal Arborist</h1>
+        <p>Generate unique 3D fractal trees from your text</p>
+      </header>
+
+      <main class="gui-panel">
+        <div class="gui-section">
+          <div class="gui-header">
+            <span class="arrow">▼</span> Tree Config
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Seed Text</div>
+            <div class="gui-control">
+              <input type="text" id="text-input" placeholder="Enter seed..." autocomplete="off">
+            </div>
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Depth</div>
+            <div class="gui-control">
+              <input type="range" id="depth-slider" min="6" max="15" value="8" step="1">
+            </div>
+            <div class="gui-value" id="depth-value">8</div>
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Fluidity</div>
+            <div class="gui-control">
+              <input type="range" id="fluidity-slider" min="0" max="100" value="0" step="1">
+            </div>
+            <div class="gui-value" id="fluidity-value">0</div>
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Auto-Rotate</div>
+            <div class="gui-control checkbox-control">
+              <input type="checkbox" id="rotate-toggle" checked>
+            </div>
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Minecraft</div>
+            <div class="gui-control checkbox-control">
+              <input type="checkbox" id="floor-toggle" checked>
+            </div>
+          </div>
+        </div>
+
+        <div class="gui-section">
+          <div class="gui-header">
+            <span class="arrow">▼</span> Spotlight
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Color</div>
+            <div class="gui-control">
+              <input type="color" id="light-color" value="#ffffff">
+            </div>
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Intensity</div>
+            <div class="gui-control">
+              <input type="range" id="light-intensity" min="0" max="500" value="150" step="1">
+            </div>
+            <div class="gui-value" id="intensity-value">150</div>
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Distance</div>
+            <div class="gui-control">
+              <input type="range" id="light-distance" min="0" max="200" value="100" step="1">
+            </div>
+            <div class="gui-value" id="distance-value">100</div>
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Angle</div>
+            <div class="gui-control">
+              <input type="range" id="light-angle" min="0" max="90" value="30" step="1">
+            </div>
+            <div class="gui-value" id="angle-value">30</div>
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Penumbra</div>
+            <div class="gui-control">
+              <input type="range" id="light-penumbra" min="0" max="100" value="100" step="1">
+            </div>
+            <div class="gui-value" id="penumbra-value">100</div>
+          </div>
+
+          <div class="gui-row">
+            <div class="gui-label">Decay</div>
+            <div class="gui-control">
+              <input type="range" id="light-decay" min="0" max="5" value="1.5" step="0.1">
+            </div>
+            <div class="gui-value" id="decay-value">1.5</div>
+          </div>
+        </div>
+
+        <div class="gui-section no-header">
+          <div class="gui-row">
+            <div class="gui-label">Rotation Spd</div>
+            <div class="gui-control">
+              <input type="range" id="rotate-speed" min="0" max="100" value="20" step="1">
+            </div>
+            <div class="gui-value" id="speed-value">20</div>
+          </div>
+
+          <div class="button-grid">
+            <button id="generate-btn" class="gui-btn primary">Grow Tree</button>
+            <button id="random-btn" class="gui-btn">Randomize</button>
+            <button id="download-btn" class="gui-btn span-all">Download PNG</button>
+          </div>
+        </div>
+
+        <div class="gui-footer">
+          <div class="stat-row">
+            <span class="label">Seed:</span>
+            <span id="current-seed" class="value">None</span>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>Use mouse to rotate & zoom</p>
+      </footer>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
